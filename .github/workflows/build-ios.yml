@@ -1,0 +1,31 @@
+name: Cek Build iOS SIDIKA Ujian
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pasang XcodeGen
+        run: brew install xcodegen
+      - name: Kunci HMAC (opsional, dari GitHub Secret SIDIKA_HMAC)
+        env:
+          SIDIKA_HMAC: ${{ secrets.SIDIKA_HMAC }}
+        run: |
+          if [ -n "$SIDIKA_HMAC" ]; then echo "SIDIKA_HMAC = $SIDIKA_HMAC" > Config/Rahasia.lokal.xcconfig; fi
+      - name: Buat proyek Xcode
+        run: xcodegen generate
+      - name: Build simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project SidikaUjian.xcodeproj -scheme SidikaUjian -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tee build-simulator.log
+      - name: Build perangkat (tanpa tanda tangan)
+        run: |
+          set -o pipefail
+          xcodebuild -project SidikaUjian.xcodeproj -scheme SidikaUjian -configuration Release \
+            -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build | tee build-device.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: log-build-ios
+          path: build-*.log

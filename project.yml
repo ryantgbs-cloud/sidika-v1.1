@@ -1,0 +1,63 @@
+# XcodeGen: file ini menghasilkan SidikaUjian.xcodeproj  ->  `xcodegen generate`
+name: SidikaUjian
+options:
+  bundleIdPrefix: id.sch.smksyadika
+  deploymentTarget:
+    iOS: "15.0"
+configFiles:
+  Debug: Config/Rahasia.xcconfig
+  Release: Config/Rahasia.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.6.4"
+    CURRENT_PROJECT_VERSION: "15"
+    # Isi Team ID Apple Developer Anda di sini (atau pilih di Xcode > Signing & Capabilities)
+    DEVELOPMENT_TEAM: ""
+targets:
+  SidikaUjian:
+    type: application
+    platform: iOS
+    sources:
+      - path: SidikaUjian
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: id.sch.smksyadika.ujian
+        PRODUCT_NAME: SidikaUjian
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        INFOPLIST_KEY_CFBundleDisplayName: "SIDIKA Ujian"
+    info:
+      path: Config/Info.plist
+      properties:
+        CFBundleDisplayName: SIDIKA Ujian
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        SidikaHmac: "$(SIDIKA_HMAC)"
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIAppFonts:
+          - raleway_extrabold.ttf
+          - poppins_regular.ttf
+          - poppins_bold.ttf
+          - poppins_italic.ttf
+        UIBackgroundModes:
+          - fetch
+        BGTaskSchedulerPermittedIdentifiers:
+          - id.sch.smksyadika.ujian.pengingat
+        LSApplicationQueriesSchemes:
+          - cydia
+        NSFaceIDUsageDescription: "Face ID dipakai untuk login cepat ke SIDIKA."
+        NSCameraUsageDescription: "Kamera dipakai untuk mengambil foto bukti (mis. surat izin/sakit)."
+        NSMicrophoneUsageDescription: "Mikrofon hanya diminta bila halaman SIDIKA membutuhkannya saat merekam."
+        NSLocationWhenInUseUsageDescription: "Lokasi dipakai untuk absen guru/staf di area sekolah."
+        NSPhotoLibraryUsageDescription: "Galeri dipakai untuk memilih foto bukti (mis. surat izin/sakit)."

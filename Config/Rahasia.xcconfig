@@ -1,0 +1,4 @@
+// Kunci tanda tangan aplikasi (HMAC). Sama dengan "Kunci tanda tangan aplikasi" di Pengaturan Absensi (web) / Kunci.HMAC di Keamanan.kt Android.
+// JANGAN isi kunci di file ini (file ini ikut di-commit). Isi di Config/Rahasia.lokal.xcconfig:  SIDIKA_HMAC = <isi KUNCI_RAHASIA.txt>
+SIDIKA_HMAC =
+#include? "Rahasia.lokal.xcconfig"
